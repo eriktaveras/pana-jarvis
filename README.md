@@ -17,7 +17,7 @@ Mantén pulsado el botón, habla, y tu agente ([Hermes Agent](https://github.com
 
 <sub>La placa real en uso: hablando, leyendo, ejecutando y la página de homelab.</sub>
 
-**[Guía paso a paso](https://comunidad.eriktaveras.com/resources/tu-jarvis-de-bolsillo-pana-esp32-hermes/)** · **[Prompts para Codex](PROMPTS.md)** · **[Hardware y pines](docs/hardware.md)** · **[Vídeo](https://www.instagram.com/reel/DgwO5ODuwDx/)**
+**[Guía paso a paso](https://comunidad.eriktaveras.com/resources/tu-jarvis-de-bolsillo-pana-esp32-hermes/)** · **[Prompts para Codex](PROMPTS.md)** · **[La placa](https://viewedisplay.com/product/smart-ring-plus-esp32-ai-chatbot-1-8-inch-smart-touch-display/)** · **[Hardware y pines](docs/hardware.md)** · **[Vídeo](https://www.instagram.com/reel/DgwO5ODuwDx/)**
 
 </div>
 
@@ -75,7 +75,7 @@ Es un derivado de [Pana](https://github.com/eriktaveras/pana-companion), adaptad
 
 | Pieza | Para qué |
 |---|---|
-| **VIEWE Smart Ring Plus** (ESP32-S3-N16R8, LCD redonda 1,8″ de 360×360, táctil, micrófono, altavoz, batería) | La interfaz |
+| **[VIEWE Smart Ring Plus](https://viewedisplay.com/product/smart-ring-plus-esp32-ai-chatbot-1-8-inch-smart-touch-display/)** (ESP32-S3-N16R8, LCD redonda 1,8″ de 360×360, táctil, micrófono, altavoz, batería) | La interfaz |
 | Un ordenador siempre encendido en tu red (mini PC, homelab, un portátil) | El cerebro: servidor, voz y agente |
 | Cable USB-C de datos | Grabar el firmware |
 

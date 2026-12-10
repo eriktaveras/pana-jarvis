@@ -4,6 +4,8 @@ Todo lo que el firmware sabe de la placa está en [`firmware/include/board.h`](.
 
 ## VIEWE Smart Ring Plus · `ring`
 
+Página del producto: https://viewedisplay.com/product/smart-ring-plus-esp32-ai-chatbot-1-8-inch-smart-touch-display/
+
 ESP32-S3-N16R8: 16 MB de flash y 8 MB de PSRAM.
 
 | Parte | Chip | Conexión |
