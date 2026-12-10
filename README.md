@@ -11,6 +11,14 @@ Mantén pulsado el botón, habla, y tu agente ([Hermes Agent](https://github.com
 [![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)](docs/hardware.md)
 [![Python 3.11+](https://img.shields.io/badge/servidor-Python%203.11%2B-3776AB?logo=python&logoColor=white)](server/requirements.txt)
 
+<br><br>
+
+<img src="docs/img/placa-en-mano.gif" alt="La placa en la mano: Pana habla, lee, ejecuta y enseña el homelab" width="340">
+
+<sub>La placa real en uso: hablando, leyendo, ejecutando y la página de homelab.</sub>
+
+**[Guía paso a paso](https://comunidad.eriktaveras.com/resources/tu-jarvis-de-bolsillo-pana-esp32-hermes/)** · **[Prompts para Codex](PROMPTS.md)** · **[Hardware y pines](docs/hardware.md)** · **[Vídeo](https://www.instagram.com/reel/DgwO5ODuwDx/)**
+
 </div>
 
 ---
@@ -38,16 +46,30 @@ Es un derivado de [Pana](https://github.com/eriktaveras/pana-companion), adaptad
 
 ## Así se ve
 
+<p align="center">
+<img src="docs/img/pantallas.gif" alt="Recorrido por las pantallas de Pana" width="300">
+</p>
+
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/img/pantalla-tareas.png" alt="Tareas en curso"><br><b>Tareas</b><br><sub>Lo que el agente hace ahora y lo último que terminó</sub></td>
-<td align="center" width="25%"><img src="docs/img/pantalla-homelab.png" alt="Homelab"><br><b>Homelab</b><br><sub>CPU, memoria, temperatura y servicios</sub></td>
-<td align="center" width="25%"><img src="docs/img/pantalla-ajustes.png" alt="Ajustes"><br><b>Ajustes</b><br><sub>Volumen, brillo, reposo, Tailscale y apagar</sub></td>
-<td align="center" width="25%"><img src="docs/img/pantalla-reposo.png" alt="Reposo"><br><b>Reposo</b><br><sub>Reloj con la luz al mínimo y la batería</sub></td>
+<td align="center" width="25%"><img src="docs/img/01-cara.png" alt="Cara" width="180"><br><b>Cara</b><br><sub>Lo que hace el agente y cuánto lleva</sub></td>
+<td align="center" width="25%"><img src="docs/img/02-escucha.png" alt="Te escucho" width="180"><br><b>Te escucho</b><br><sub>Borde y barras que siguen tu voz</sub></td>
+<td align="center" width="25%"><img src="docs/img/03-trabaja.png" alt="Trabajando" width="180"><br><b>Trabajando</b><br><sub>El color del borde dice el estado</sub></td>
+<td align="center" width="25%"><img src="docs/img/04-popup-dato.png" alt="Popup de dato" width="180"><br><b>Popup de dato</b><br><sub>La cifra importante, en grande</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><img src="docs/img/05-tareas.png" alt="Tareas" width="180"><br><b>Tareas</b><br><sub>Lo que el agente hace ahora y lo último que terminó</sub></td>
+<td align="center" width="25%"><img src="docs/img/06-homelab.png" alt="Homelab" width="180"><br><b>Homelab</b><br><sub>CPU, memoria, temperatura y servicios</sub></td>
+<td align="center" width="25%"><img src="docs/img/07-ajustes-tailscale.png" alt="Ajustes" width="180"><br><b>Ajustes</b><br><sub>Volumen, brillo, reposo, Tailscale y apagar</sub></td>
+<td align="center" width="25%"><img src="docs/img/08-reposo.png" alt="Reposo" width="180"><br><b>Reposo</b><br><sub>Reloj con la luz al mínimo y la batería</sub></td>
 </tr>
 </table>
 
-<sub>Capturas del lienzo interno de la placa, sacadas con <code>tools/shot.py</code>.</sub>
+<sub>Capturas del lienzo interno de la placa, sacadas con <code>tools/shot.py</code>. La cara de las capturas es un avatar propio; el repo trae uno de ejemplo que cambias con <code>tools/make_avatar.py</code>.</sub>
+
+<p align="center">
+<img src="docs/img/hablando.jpg" alt="Hablándole a la placa" width="420">
+</p>
 
 ## El hardware
 
@@ -60,6 +82,13 @@ Es un derivado de [Pana](https://github.com/eriktaveras/pana-companion), adaptad
 Los pines, el chip de energía y cómo adaptarlo a otra placa están en [`docs/hardware.md`](docs/hardware.md).
 
 ## Cómo funciona
+
+<p align="center">
+<img src="docs/img/flujo.svg" alt="La placa manda tu voz al cerebro, el cerebro habla con tu agente y devuelve la respuesta hablada" width="900">
+</p>
+
+<details>
+<summary>El mismo flujo, pieza a pieza</summary>
 
 ```mermaid
 flowchart LR
@@ -83,6 +112,8 @@ flowchart LR
     HUB --> TTS -- "voz" --> SPK
     HUB -- "estado, tareas, datos" --> UI
 ```
+
+</details>
 
 La placa llega al servidor por la WiFi de casa o, si activas el interruptor de ajustes, por Tailscale.
 
@@ -124,6 +155,11 @@ Si el WiFi falla, la placa abre una red llamada **`Pana-Setup`** para configurar
 1. En la consola de Tailscale, genera una clave de autenticación de un solo uso.
 2. Con la placa por USB, abre el monitor serie (`pio device monitor`) y escribe `ts key <tu-clave>` y luego `ts host <IP de tailnet del cerebro>`.
 3. Enciende el interruptor de Tailscale en la página de ajustes (o escribe `ts on`).
+
+<p align="center">
+<img src="docs/img/tailscale.gif" alt="El interruptor de Tailscale: de WiFi local a buscando y a Tailscale" width="300"><br>
+<sub>El cartel de arriba pasa de «WiFi local» a «buscando…» y a «Tailscale».</sub>
+</p>
 
 TailTiny es código de terceros que corre dentro de tu tailnet: usa una clave con una etiqueta restringida a la máquina del cerebro. En esta placa la memoria solo da para hablar con un equipo del tailnet, el del servidor.
 
