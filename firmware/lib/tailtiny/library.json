@@ -1,0 +1,15 @@
+{
+  "name": "tailtiny",
+  "version": "3.0.2",
+  "description": "TailTiny 3.0.2 (fork de MicroLink, MIT): cliente Tailscale para ESP32. Copia sin el módem celular.",
+  "build": {
+    "srcDir": ".",
+    "srcFilter": ["+<src/*.c>", "+<wg/*.c>", "+<wg/crypto/refc/*.c>", "-<wg/crypto/refc/x25519.c>"],
+    "includeDir": "include",
+    "flags": ["-Isrc", "-Iwg", "-Iwg/crypto/refc", "-Wno-error", "-w", "-DWIREGUARD_CRYPTO_REFC=1",
+      "-DML_ONLY_PRIORITY_PEER", "-DCONFIG_ML_MAX_PEERS=4", "-DCONFIG_ML_NVS_MAX_PEERS=64",
+      "-DCONFIG_ML_H2_BUFFER_SIZE_KB=512", "-DCONFIG_ML_JSON_BUFFER_SIZE_KB=512",
+      "-DCONFIG_ML_DEVICE_NAME=\\\"\\\"", "-DCONFIG_ML_PRIORITY_PEER_IP=\\\"\\\"",
+      "-DCONFIG_ML_TAILSCALE_AUTH_KEY=\\\"\\\"", "-DCONFIG_ML_WIFI_SSID=\\\"\\\"", "-DCONFIG_ML_WIFI_PASSWORD=\\\"\\\""]
+  }
+}
