@@ -48,8 +48,10 @@ Es un derivado de [Pana](https://github.com/eriktaveras/pana-companion), adaptad
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/img/mano-escribiendo.gif" alt="El agente trabajando" width="240"><br><b>El agente trabajando</b><br><sub>La cara y el cartel dicen qué hace ahora</sub></td>
-<td align="center" width="50%"><img src="docs/img/mano-tareas-homelab.gif" alt="Tareas y homelab" width="240"><br><b>Tareas y homelab</b><br><sub>Desliza para pasar de una página a otra</sub></td>
+<td align="center" width="25%"><img src="docs/img/mano-escribiendo.gif" alt="El agente trabajando" width="200"><br><b>El agente trabajando</b><br><sub>La cara y el cartel dicen qué hace ahora</sub></td>
+<td align="center" width="25%"><img src="docs/img/mano-consola.gif" alt="Consola" width="200"><br><b>Consola</b><br><sub>Cada herramienta que usa, con su tiempo</sub></td>
+<td align="center" width="25%"><img src="docs/img/mano-tareas-homelab.gif" alt="Tareas y homelab" width="200"><br><b>Tareas y homelab</b><br><sub>Desliza para pasar de una página a otra</sub></td>
+<td align="center" width="25%"><img src="docs/img/mano-ajustes.gif" alt="Ajustes con Tailscale" width="200"><br><b>Ajustes</b><br><sub>Conectada por Tailscale, con su IP de tailnet</sub></td>
 </tr>
 </table>
 
